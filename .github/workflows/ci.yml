@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "reconcile/**"]
   pull_request:
     branches: [main]
 
@@ -30,3 +30,8 @@ jobs:
       - name: Run tests
         run: |
           pytest tests/ -v --tb=short
+
+      - name: Artefact smoke (load + predict_proba)
+        run: |
+          python -c "import sys, sklearn, joblib; print(f'Python {sys.version.split()[0]} | sklearn {sklearn.__version__} | joblib {joblib.__version__}')"
+          pytest tests/test_artifact_smoke.py -v --tb=short
