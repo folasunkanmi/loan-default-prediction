@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-14
+
+### Changed
+- Official active software version standardized to **1.2.1** across package metadata (`pyproject.toml`), `src.config.settings.VERSION`, documentation version headers, and tests.
+- `CITATION.cff` and README cite Zenodo **version DOI** `10.5281/zenodo.25189259` (archived GitHub tag **v1.2.1**) and concept DOI `10.5281/zenodo.25189258`.
+
+### Notes
+- GitHub tags **v1.2.0** and **v1.2.1** point to the same application commit that Zenodo archived. Tag **v1.2.1** is the official version label and the one bound to the DOI.
+- This changelog entry documents **repository metadata alignment** after Zenodo publication. The existing Zenodo record is unchanged and does **not** include subsequent metadata-only commits on this repository.
+- No model artefacts, training code, evaluation metrics, or application behaviour were changed for this version alignment.
+
 ## [1.2.0] - 2026-12-14
 
 ### Added
@@ -16,13 +27,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Academic citation formats (APA, IEEE, BibTeX) in README; corrected author metadata in CITATION.cff.
 
 ### Changed
-- Version bumped to **1.2.0** across settings, CITATION.cff, pyproject, README, and changelog.
+- Version bumped to **1.2.0** across settings, CITATION.cff, pyproject, README, and changelog (later superseded as the *official* label by **1.2.1** for Zenodo alignment; see above).
 - Professional README rewrite for recruiters and researchers (architecture overview, metrics table, API examples, documentation index).
 - Merged Stage C CI/artefact-smoke improvements from the reconcile branch into the production line of development.
 
 ### Notes
 - Core ML protocol (train/val/test, validation-only selection and threshold, real-data artefact) is unchanged from the Phase-1 evaluation.
-- No fabricated metrics, DOI, or deployment claims.
+- No fabricated metrics or deployment claims.
 
 ## [1.1.3] - 2026-11-23
 
