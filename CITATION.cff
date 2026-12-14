@@ -1,14 +1,22 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software, please cite it using the version-specific Zenodo DOI below."
 type: software
 title: "Loan Default Prediction & Credit Risk Intelligence"
-version: "1.2.0"
+version: "1.2.1"
+doi: "10.5281/zenodo.25189259"
 date-released: "2026-12-14"
 authors:
   - family-names: "Afolayan"
     given-names: "Faruq Olasunkanmi"
 repository-code: "https://github.com/folasunkanmi/loan-default-prediction"
 url: "https://github.com/folasunkanmi/loan-default-prediction"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25189259"
+    description: "Version-specific DOI for the Zenodo archive of GitHub tag v1.2.1"
+  - type: doi
+    value: "10.5281/zenodo.25189258"
+    description: "Concept DOI for all versions of this software on Zenodo"
 abstract: >-
   An educational machine learning project for predicting loan default
   probability using a balanced curated Lending Club sample. Implements Logistic

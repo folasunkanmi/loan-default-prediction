@@ -1,33 +1,53 @@
 # Archival and DOI (Zenodo)
 
-This project is prepared for formal citation via GitHub + Zenodo integration. **No DOI has been issued yet.** Do not invent or claim a DOI until Zenodo provides one.
+This project is archived on Zenodo for long-term citation and reproducibility.
 
-## Steps to obtain a DOI
+## Issued DOIs (verified)
 
-1. Create a GitHub release for the desired version (e.g. `v1.2.0`) with release notes pointing to `CHANGELOG.md`.
-2. Connect the repository to Zenodo:
-   - Log in to [https://zenodo.org](https://zenodo.org) with your GitHub account.
-   - Enable the repository under Zenodo’s GitHub settings.
-3. (Re)publish the GitHub release; Zenodo archives the release and mints a DOI.
-4. Copy the DOI into `CITATION.cff` under a `doi:` field and update the recommended citation text in the README.
-5. Prefer citing the **versioned** DOI (and software version) in academic work so readers can retrieve the exact artefact set.
+| Kind | DOI | Resolves to |
+|------|-----|-------------|
+| **Version-specific** (prefer for papers) | [10.5281/zenodo.25189259](https://doi.org/10.5281/zenodo.25189259) | Exact Zenodo record for archived tag **v1.2.1** |
+| **Concept** (all versions) | [10.5281/zenodo.25189258](https://doi.org/10.5281/zenodo.25189258) | Parent series; tracks the latest version record |
 
-## Release checklist (semantic versioning)
+- **Zenodo record:** https://zenodo.org/records/25189259  
+- **Archived version label on Zenodo:** `v1.2.1`  
+- **Related GitHub ref:** https://github.com/folasunkanmi/loan-default-prediction/tree/v1.2.1  
+- **Publication date:** 2026-12-14  
+- **Creator:** Afolayan, Faruq Olasunkanmi  
+- **Licence:** MIT  
 
-- [ ] Tests and CI green on the release commit
-- [ ] `VERSION` / `pyproject.toml` / `CITATION.cff` / README / CHANGELOG synchronized
-- [ ] Model artefact and `reports/model_comparison.json` consistent
-- [ ] No secrets in the tree
-- [ ] Release notes summarise user-facing changes
-- [ ] After Zenodo DOI: update `CITATION.cff` and README citation block
+### Important version note
 
-## Citation after DOI
+GitHub tags **`v1.2.0`** and **`v1.2.1`** currently point to the **same commit**.  
+The Zenodo deposit that produced DOI `10.5281/zenodo.25189259` is labelled and linked as **`v1.2.1`**.  
+**Do not** describe DOI `10.5281/zenodo.25189259` as a v1.2.0-only archive.
 
-Once issued, a typical form is:
+The in-repo product version strings (e.g. README badge, `pyproject.toml`, `src.config.settings.VERSION`) may still read **1.2.0** for the production/research-ready milestone; the **citable archived snapshot** on Zenodo is **v1.2.1**.
+
+## What Zenodo does and does not certify
+
+Zenodo provides a persistent identifier and a fixed archive of the release artefacts.  
+It does **not** independently validate model performance, fairness, calibration, or suitability for real-world credit underwriting.
+
+## Citing this software
+
+Prefer the **version-specific DOI** so readers retrieve the exact archived tree:
 
 ```text
-Afolayan, F. O. (2026). Loan Default Prediction & Credit Risk Intelligence (v1.2.0).
-Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+Afolayan, F. O. (2026). Loan Default Prediction & Credit Risk Intelligence (v1.2.1).
+Zenodo. https://doi.org/10.5281/zenodo.25189259
 ```
 
-Replace `XXXXXXX` with the real Zenodo record ID.
+Machine-readable metadata: root [`CITATION.cff`](../CITATION.cff).
+
+## Future releases
+
+1. Create a new GitHub release/tag for the next semantic version.
+2. With Zenodo–GitHub integration enabled, publishing the release archives a new version record and mints a new **version DOI** under the same **concept DOI**.
+3. Update `CITATION.cff` `version` and `doi` fields to the new version DOI; keep the concept DOI in `identifiers` if desired.
+
+## Historical checklist (completed for v1.2.1 archive)
+
+- [x] GitHub release/tag published and archived on Zenodo
+- [x] Version DOI and concept DOI recorded
+- [x] `CITATION.cff` and README citation block updated to match Zenodo metadata
