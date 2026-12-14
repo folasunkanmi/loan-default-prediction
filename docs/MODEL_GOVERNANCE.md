@@ -1,6 +1,6 @@
 # Model Governance & Limitations
 
-**Software version:** 1.1.3
+**Software version:** 1.2.1
 **Scope:** Demonstration of loan-default classification on a balanced, curated Lending Club sample.
 
 ## What has been measured
@@ -30,7 +30,7 @@ metrics are also clearly labeled and must not be interpreted as real-data result
 - **Calibration** (e.g. reliability diagrams, Brier score, expected calibration error) is not part of the automated report. Predicted probabilities should not be treated as well-calibrated without further analysis.
 - **Fairness / disparate impact** across protected attributes (race, gender, age, etc.) has **not** been audited in this repository. Do not assume equal error rates or equal opportunity across groups.
 - **Regulatory compliance** (ECOA, FCRA, GDPR automated-decision rules, local credit statutes) is **not** certified. This project is not a compliance product.
-- **Production monitoring, drift detection, automated retraining, and a FastAPI service** are **not** included in this release.
+- **Production monitoring, drift detection, and automated retraining** are not fully productionised; an optional FastAPI service and local prediction logging are included for research/demo use.
 - **Causal** interpretation of SHAP/coefficient drivers is not supported; attributions are associative.
 
 ## Appropriate use

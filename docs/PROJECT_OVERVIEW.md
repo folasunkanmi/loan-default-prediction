@@ -34,4 +34,4 @@
 
 ## Current production line
 
-Version **1.2.0** builds on the Phase-1 real-data evaluation (v1.1.3) and the Stage C CI/artefact hardening work, adding research documentation, FastAPI, and monitoring scaffolding.
+Version **1.2.1** builds on the Phase-1 real-data evaluation (v1.1.3) and the Stage C CI/artefact hardening work, adding research documentation, FastAPI, and monitoring scaffolding.

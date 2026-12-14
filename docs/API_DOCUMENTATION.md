@@ -1,6 +1,6 @@
 # API Documentation
 
-**Version:** 1.2.0  
+**Version:** 1.2.1  
 **Status:** Optional local / research service. **Not deployed** as a managed production endpoint by this repository.
 
 ## Installation
