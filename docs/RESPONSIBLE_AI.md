@@ -1,37 +1,24 @@
 # Responsible AI Statement
 
-**Version:** 1.2.0
+**Version:** 1.2.1
 
 This project is an **educational and research demonstration**. It is not a production credit-decision system and must not be used as one.
 
 ## Core principles applied
 
-1. **Transparency** — Model selection, threshold, metrics, and data provenance are recorded in machine-readable form (`reports/model_comparison.json` and the joblib artefact).
-2. **Leakage prevention** — Test data is never used for model or threshold selection. `borrower_score` is excluded because of potential target leakage.
-3. **Explainability** — SHAP (and labelled coefficient approximations for linear models) are exposed in the Streamlit interface so individual predictions can be inspected.
-4. **Honest evaluation** — Documentation repeatedly states that the dataset is a balanced curated sample and that reported metrics do not estimate real-world lending performance.
-5. **Human oversight** — Risk tiers and model decisions are presented as aids for learning and review, not as autonomous underwriting decisions.
+- **Transparency:** Model card, dataset card, methodology, and open code.
+- **Honesty about data:** Balanced curated sample; metrics are not real-world performance estimates.
+- **Explainability:** SHAP / coefficient-style attributions for individual scores in the demo app.
+- **Limitation disclosure:** No fairness audit, no calibration report, no regulatory certification in this release.
 
-## Known limitations (must be acknowledged by any user)
+## Risks if misused
 
-| Area | Status |
-|------|--------|
-| Calibration | Not systematically measured |
-| Fairness / disparate impact | Not audited |
-| Protected attributes | Not present in the dataset |
-| Regulatory compliance | Not claimed |
-| Production monitoring & drift detection | Framework sketched; requires live infrastructure |
-| Causal claims from SHAP | Not supported |
+- False confidence from metrics on a balanced sample.
+- Automated decisions without human oversight or legal basis.
+- Harm from unassessed disparate impact.
 
-## Responsible lending considerations
+## Commitments for this repository
 
-- Automated credit scoring systems can encode historical bias present in training data.
-- A model trained on a balanced educational sample cannot be assumed fair or accurate on real applicant populations.
-- Any real deployment would require: independent validation on institution-specific data, fairness testing, calibration, adverse-action reason codes, human appeal processes, and legal review under applicable credit and data-protection laws.
-
-## Recommended practice for researchers and practitioners
-
-- Cite the specific software version (see `CITATION.cff`).
-- Report both validation and test metrics, and state the dataset composition.
-- Do not present this model’s metrics as evidence of commercial or regulatory readiness.
-- When extending the work, document any changes to data, features, or evaluation protocol.
+- Do not market the model as production underwriting software.
+- Keep educational and research intent visible in the README and model card.
+- Prefer the versioned Zenodo DOI for citation of a fixed software snapshot.

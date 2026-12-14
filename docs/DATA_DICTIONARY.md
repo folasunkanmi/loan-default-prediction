@@ -1,6 +1,6 @@
 # Data Dictionary (Real Lending Club Schema)
 
-**Version:** 1.2.0
+**Version:** 1.2.1
 
 | Column | Type | Description | Notes |
 |--------|------|-------------|-------|

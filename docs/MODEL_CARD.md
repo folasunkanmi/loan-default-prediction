@@ -1,6 +1,6 @@
 # Model Card — Loan Default Prediction
 
-**Software version:** 1.2.0  
+**Software version:** 1.2.1  
 **Model artefact:** `models/best_pipeline.joblib`  
 **Last trained:** 2026-11-23 (see artefact `trained_at` and `reports/model_comparison.json`)
 

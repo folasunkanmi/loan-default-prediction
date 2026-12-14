@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "loan-default-prediction"
-version = "1.2.0"
+version = "1.2.1"
 description = "Educational and research-ready loan default prediction using a curated Lending Club sample."
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
