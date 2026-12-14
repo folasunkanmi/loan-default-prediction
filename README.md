@@ -3,6 +3,7 @@
 [![Python 3.11–3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.2.0-green.svg)](CHANGELOG.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25189259.svg)](https://doi.org/10.5281/zenodo.25189259)
 [![Citation](https://img.shields.io/badge/cite-CITATION.cff-lightgrey.svg)](CITATION.cff)
 [![CI](https://github.com/folasunkanmi/loan-default-prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/folasunkanmi/loan-default-prediction/actions/workflows/ci.yml)
 
@@ -17,7 +18,8 @@
 | **Champion** | XGBoost (selected on validation PR-AUC) |
 | **Explainability** | SHAP (TreeExplainer + LinearExplainer / coefficient approximation) |
 | **Interfaces** | Streamlit app · optional FastAPI service |
-| **Version** | 1.2.0 |
+| **Product version** | 1.2.0 (see CHANGELOG) |
+| **Citable Zenodo archive** | **v1.2.1** — [doi:10.5281/zenodo.25189259](https://doi.org/10.5281/zenodo.25189259) |
 
 Live Streamlit demo: [loan-default-prediction on Streamlit Community Cloud](https://loan-default-prediction-4xksyzdx2hipxb5x2daza5.streamlit.app/)
 
@@ -45,7 +47,7 @@ This repository implements a reproducible demonstration pipeline for **loan defa
 - Synthetic data generator for offline / CI runs
 - Automated tests including real artefact smoke tests on Python 3.11 & 3.12
 - Research documentation: Model Card, Dataset Card, Methodology, Responsible AI, Reproducibility
-- Machine-readable citation (`CITATION.cff`) and Zenodo-ready release instructions
+- Machine-readable citation (`CITATION.cff`) and Zenodo version DOI
 
 ---
 
@@ -170,7 +172,7 @@ Interactive docs: `/docs`. See [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTAT
 pytest tests/ -v
 ```
 
-GitHub Actions runs pytest on Python 3.11 and 3.12 (including real artefact load + `predict_proba` smoke tests) on pushes to `main` / `reconcile/**` and on pull requests to `main`.
+GitHub Actions runs pytest on Python 3.11 and 3.12 (including real artefact load + `predict_proba` smoke tests) on pushes to `main` / `reconcile/**` / `production/**` and on pull requests to `main`.
 
 ---
 
@@ -185,7 +187,7 @@ GitHub Actions runs pytest on Python 3.11 and 3.12 (including real artefact load
 | [docs/MODEL_GOVERNANCE.md](docs/MODEL_GOVERNANCE.md) | Governance & limitations |
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | How to reproduce results |
 | [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | FastAPI reference |
-| [docs/ZENODO.md](docs/ZENODO.md) | DOI / archival instructions |
+| [docs/ZENODO.md](docs/ZENODO.md) | DOI / archival (version vs concept DOI) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guidelines |
 | [SECURITY.md](SECURITY.md) | Security policy |
 | [CITATION.cff](CITATION.cff) | Machine-readable citation |
@@ -194,26 +196,37 @@ GitHub Actions runs pytest on Python 3.11 and 3.12 (including real artefact load
 
 ## Citation
 
-**APA (software)**  
-Afolayan, F. O. (2026). *Loan Default Prediction & Credit Risk Intelligence* (Version 1.2.0) [Computer software]. https://github.com/folasunkanmi/loan-default-prediction
+This software is archived on Zenodo. **Prefer the version-specific DOI** so readers obtain the exact archived snapshot.
+
+| | Identifier |
+|---|------------|
+| **Version DOI** (tag **v1.2.1**) | [https://doi.org/10.5281/zenodo.25189259](https://doi.org/10.5281/zenodo.25189259) |
+| **Concept DOI** (all versions) | [https://doi.org/10.5281/zenodo.25189258](https://doi.org/10.5281/zenodo.25189258) |
+
+**Version note:** GitHub tags `v1.2.0` and `v1.2.1` currently point to the **same commit**. The Zenodo record for DOI `10.5281/zenodo.25189259` is labelled and linked as **v1.2.1**. Do **not** cite that DOI as a v1.2.0-only archive. In-repo product version badges may still show **1.2.0** for the research-ready milestone; the **citable archive version** is **v1.2.1**. See [`docs/ZENODO.md`](docs/ZENODO.md).
+
+**APA**  
+Afolayan, F. O. (2026). *Loan Default Prediction & Credit Risk Intelligence* (Version 1.2.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25189259
+
+**IEEE**  
+F. O. Afolayan, “Loan Default Prediction & Credit Risk Intelligence,” Version 1.2.1, Zenodo, 2026, doi: 10.5281/zenodo.25189259.
 
 **BibTeX**
 
 ```bibtex
 @software{afolayan_loan_default_2026,
-  author  = {Afolayan, Faruq Olasunkanmi},
-  title   = {Loan Default Prediction \& Credit Risk Intelligence},
-  version = {1.2.0},
-  year    = {2026},
-  url     = {https://github.com/folasunkanmi/loan-default-prediction},
-  license = {MIT}
+  author    = {Afolayan, Faruq Olasunkanmi},
+  title     = {Loan Default Prediction \& Credit Risk Intelligence},
+  version   = {1.2.1},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25189259},
+  url       = {https://doi.org/10.5281/zenodo.25189259},
+  license   = {MIT}
 }
 ```
 
-**IEEE**  
-F. O. Afolayan, “Loan Default Prediction & Credit Risk Intelligence,” Version 1.2.0, 2026. [Online]. Available: https://github.com/folasunkanmi/loan-default-prediction
-
-After a Zenodo DOI is issued, update `CITATION.cff` and prefer the versioned DOI in formal citations (see [`docs/ZENODO.md`](docs/ZENODO.md)).
+Machine-readable metadata: [`CITATION.cff`](CITATION.cff).
 
 ---
 
@@ -223,6 +236,7 @@ After a Zenodo DOI is issued, update `CITATION.cff` and prefer the versioned DOI
 - No formal calibration or fairness audit in this release.
 - Not a substitute for institutional credit assessment or regulatory compliance.
 - Monitoring is a local logging scaffold; production drift/performance monitoring requires live infrastructure and outcome labels.
+- A Zenodo DOI identifies an archived software snapshot; it does **not** certify model accuracy or lending suitability.
 
 See [`docs/MODEL_GOVERNANCE.md`](docs/MODEL_GOVERNANCE.md) and [`docs/RESPONSIBLE_AI.md`](docs/RESPONSIBLE_AI.md).
 
@@ -234,4 +248,4 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-**Version 1.2.0 · December 2026**
+**Product version 1.2.0 · Citable Zenodo archive v1.2.1 · December 2026**
