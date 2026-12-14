@@ -12,11 +12,13 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
-EXPECTED_VERSION = "1.2.0"
+EXPECTED_VERSION = "1.2.1"
+EXPECTED_VERSION_DOI = "10.5281/zenodo.25189259"
+EXPECTED_CONCEPT_DOI = "10.5281/zenodo.25189258"
 
 
 def test_version_consistency_across_manifests():
-    """Version metadata and changelog must agree."""
+    """Active software version and citation DOI must agree."""
     from src.config.settings import VERSION
 
     assert VERSION == EXPECTED_VERSION
@@ -26,9 +28,14 @@ def test_version_consistency_across_manifests():
 
     citation = (REPO / "CITATION.cff").read_text(encoding="utf-8")
     assert re.search(rf'version:\s*"{re.escape(EXPECTED_VERSION)}"', citation)
+    assert EXPECTED_VERSION_DOI in citation
+    assert EXPECTED_CONCEPT_DOI in citation
+    # Citation File Format schema version is not the software version
+    assert citation.startswith("cff-version: 1.2.0")
 
     readme = (REPO / "README.md").read_text(encoding="utf-8")
     assert f"version-{EXPECTED_VERSION}" in readme
+    assert EXPECTED_VERSION_DOI in readme
     changelog = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
     assert f"## [{EXPECTED_VERSION}]" in changelog
 
@@ -53,7 +60,6 @@ def test_model_comparison_has_provenance():
     assert report["evaluation_protocol"]["threshold_selection"] == "validation F1 only"
     for artifact in report["artifacts"].values():
         assert (REPO / artifact).is_file()
-    # Must not hide synthetic as real
     if prov["dataset_type"] == "synthetic":
         note = (prov.get("note") or "").lower()
         assert "synthetic" in note or "not real" in note
@@ -64,7 +70,6 @@ def test_model_comparison_has_provenance():
 
 
 def test_streamlit_uses_artifact_threshold_not_hardcoded_decision_cut():
-    """Decision cut-off must come from artifact['threshold'], not a fixed 0.5 literal for decisions."""
     text = (REPO / "app" / "streamlit_app.py").read_text(encoding="utf-8")
     assert 'artifact.get("threshold"' in text or "artifact['threshold']" in text
     assert "proba >= threshold" in text
