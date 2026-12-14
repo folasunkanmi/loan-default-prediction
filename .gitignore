@@ -14,11 +14,6 @@ env/
 .vscode/
 *.swp
 
-# Data & models (keep structure, ignore large files if desired)
-# data/raw/*.csv
-# data/processed/*
-# models/*.joblib
-
 # Jupyter
 .ipynb_checkpoints/
 
@@ -29,10 +24,6 @@ Thumbs.db
 # Streamlit
 .streamlit/secrets.toml
 
-# Reports (optional)
-# reports/*.png
-# reports/*.json
-
 # Secrets & credentials
 .env
 .env.*
@@ -40,7 +31,10 @@ Thumbs.db
 *.key
 credentials.json
 secrets.yaml
-.streamlit/secrets.toml
+
+# Local monitoring / runtime logs
+logs/
+*.jsonl
 
 # Large / local artefacts (optional un-ignore if you intentionally track models)
 # models/*.joblib
