@@ -1,6 +1,6 @@
 # Model Limitations
 
-**Version:** 1.2.0
+**Version:** 1.2.1
 
 1. **Dataset is balanced by construction.** Real consumer default rates are typically much lower; precision, recall, and threshold behaviour will differ in production portfolios.
 2. **No calibration analysis** is shipped. Treat predicted probabilities as ranking scores unless you verify calibration yourself.

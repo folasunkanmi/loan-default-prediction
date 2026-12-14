@@ -1,6 +1,6 @@
 # Experiments
 
-**Version:** 1.2.0
+**Version:** 1.2.1
 
 ## Primary experiment (Phase 1 — real data)
 
