@@ -7,7 +7,6 @@ date-released: "2026-12-14"
 authors:
   - family-names: "Afolayan"
     given-names: "Faruq Olasunkanmi"
-    alias: "Folasunkanmi"
 repository-code: "https://github.com/folasunkanmi/loan-default-prediction"
 url: "https://github.com/folasunkanmi/loan-default-prediction"
 abstract: >-

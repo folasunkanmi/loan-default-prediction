@@ -12,23 +12,25 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
+EXPECTED_VERSION = "1.2.0"
+
 
 def test_version_consistency_across_manifests():
     """Version metadata and changelog must agree."""
     from src.config.settings import VERSION
 
-    assert VERSION == "1.1.3"
+    assert VERSION == EXPECTED_VERSION
 
     pyproject = (REPO / "pyproject.toml").read_text(encoding="utf-8")
-    assert re.search(r'version\s*=\s*"1\.1\.3"', pyproject)
+    assert re.search(rf'version\s*=\s*"{re.escape(EXPECTED_VERSION)}"', pyproject)
 
     citation = (REPO / "CITATION.cff").read_text(encoding="utf-8")
-    assert re.search(r'version:\s*"1\.1\.3"', citation)
+    assert re.search(rf'version:\s*"{re.escape(EXPECTED_VERSION)}"', citation)
 
     readme = (REPO / "README.md").read_text(encoding="utf-8")
-    assert "version-1.1.3" in readme
+    assert f"version-{EXPECTED_VERSION}" in readme
     changelog = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert "## [1.1.3]" in changelog
+    assert f"## [{EXPECTED_VERSION}]" in changelog
 
 
 def test_model_comparison_has_provenance():
@@ -118,3 +120,4 @@ def test_requires_python_311():
     assert 'requires-python = ">=3.11,<3.13"' in text
     ci = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     assert 'python-version: ["3.11", "3.12"]' in ci
+    assert "production/**" in ci
